@@ -83,10 +83,10 @@ pre{white-space:pre-wrap;margin:0;padding:16px 18px;font:inherit;font-size:17px;
 </section>
 </main>
 <script>
-// 貨品表:[名稱, 平日, 假日, 單位, 週五(沒填就等於平日)]。平日為 null 代表沒有數量,盤點後再詢問。
-const ITEMS=[["青蔥",1,2,"捆"],["玉米筍",10,18,"盒",15],["蒜仁",2,3,"包"],["雪白菇",3,3,"包"],["鴻禧菇",3,3,"包"],["海帶結",1,2,"包"],["香竹腸",null,null,"箱"],["竹皮",2,2,"包"],["豆皮",null,null,"包"],["洋蔥",3,5,"斤",4],["杏包菇c-3kg",0.5,1,"包"],["香菇",null,null,"包"],["蘭花",null,null,"斤"],["大黃瓜",3,6,"條",4],["南瓜",5,8,"斤",7],["小辣椒",null,null,"包"],["白蘿蔔",2,4,"斤"],["薑絲",1,2,"包"],["鮮柯",3,6,"斤"],["青江菜",4,10,"斤",6],["俄白菜",null,null,"斤"]].map(([n,p,h,u,f])=>({n,p,h,u,f}));
-const DAYS=[["weekday","平日"],["friday","週五"],["holiday","假日"]];
-const RULE={"杏包菇c-3kg":{weekday:[0.5,0.5],friday:[0.5,0.5],holiday:[1,1]},"白蘿蔔":{weekday:[1,1],friday:[1,1],holiday:[1,2,2]}}; // 特殊叫貨規則 [進位單位, 最少叫貨量, 最多叫貨量(可省略)],只在有缺口時套用
+// 貨品表:[名稱, 平日, 假日, 單位, 週五(沒填就等於平日), 日一]。平日為 null 代表沒有數量,盤點後再詢問。
+const ITEMS=[["青蔥",1,2,"捆",null,2],["玉米筍",10,20,"盒",15,30],["蒜仁",2,4,"包",null,5],["雪白菇",3,3,"包",null,3],["鴻禧菇",3,3,"包",null,3],["海帶結",2,3,"包",null,5],["香竹腸",null,null,"箱"],["竹皮",2,2,"包",null,3],["豆皮",null,null,"包"],["洋蔥",3,5,"斤",4,8],["杏包菇c-3kg",0.5,1,"包",null,1],["香菇",null,null,"包"],["蘭花",null,null,"斤"],["大黃瓜",3,6,"條",5,9],["南瓜",5,8,"斤",7,15],["小辣椒",null,null,"包"],["白蘿蔔",2,5,"斤",null,5],["薑絲",1,2,"包",null,3],["鮮柯",3,6,"斤",null,6],["青江菜",4,10,"斤",6,15],["俄白菜",null,null,"斤"],["高麗菜",1,2,"件",null,2.5]].map(([n,p,h,u,f,s])=>({n,p,h,u,f,s}));
+const DAYS=[["weekday","平日"],["friday","週五"],["holiday","假日"],["sunmon","日一"]];
+const RULE={"杏包菇c-3kg":{weekday:[0.5,0.5],friday:[0.5,0.5],holiday:[1,1],sunmon:[1,1]},"白蘿蔔":{weekday:[1,1],friday:[1,1],holiday:[1,2],sunmon:[1,2]}}; // 特殊叫貨規則 [進位單位, 最少叫貨量, 最多叫貨量(可省略)],只在有缺口時套用
 const $=s=>document.querySelector(s);
 const fmt=n=>String(Math.round(n*100)/100);
 const g=new Date().getDay();
@@ -94,7 +94,7 @@ let day=g===5?"friday":(g===0||g===6)?"holiday":"weekday";
 let done=false;
 const main=ITEMS.filter(i=>i.p!=null), extra=ITEMS.filter(i=>i.p==null);
 const label=()=>DAYS.find(d=>d[0]===day)[1];
-const par=i=>day==="holiday"?i.h:(day==="friday"&&i.f!=null?i.f:i.p);
+const par=i=>day==="sunmon"?i.s:day==="holiday"?i.h:(day==="friday"&&i.f!=null?i.f:i.p);
 
 const seg=$("#seg");
 DAYS.forEach(([k,t])=>{const b=document.createElement("button");b.textContent=t;b.dataset.k=k;b.onclick=()=>{day=k;update();};seg.appendChild(b);});
