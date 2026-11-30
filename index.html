@@ -177,7 +177,8 @@ $("#fin").onclick=()=>{
   $("#out").scrollIntoView({behavior:"smooth"});
 };
 $("#copy").onclick=async()=>{
-  const d=new Date(),p=n=>String(n).padStart(2,"0");const t=p(d.getMonth()+1)+"/"+p(d.getDate())+" 饞鬥新店美和店\n"+$("#otext").textContent;
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  const t="#"+p(d.getMonth()+1)+"/"+p(d.getDate())+" 饞鬥新店美和店\n"+$("#otext").textContent;
   try{await navigator.clipboard.writeText(t);}catch(e){
     const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();
     try{document.execCommand("copy");}catch(e2){}a.remove();
