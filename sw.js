@@ -1,4 +1,4 @@
-const C="diaohuo-v10.1";
+const C="diaohuo-v10.2";
 const A=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
 const WAIT=3000; // 網路超過幾毫秒沒回應就先用手機裡存的版本
 
